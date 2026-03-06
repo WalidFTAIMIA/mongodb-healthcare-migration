@@ -46,7 +46,7 @@ def migrer_complet(csv_path):
     logger.info(f" Début migration : {csv_path}")
     
     # Connexion MongoDB
-    client = MongoClient("mongodb://localhost:27017/")
+    client = MongoClient("mongodb://mongodb:27017/")
     client.admin.command('ping')
     
     db = client["healthcare_db"]
@@ -89,7 +89,7 @@ def migrer_complet(csv_path):
     logger.info(" Migration TERMINÉE !")
 
 if __name__ == "__main__":
-    csv_path = csv_path = "/data/csv/healthcare_dataset.csv"  # Chemin DANS Docker
+    csv_path = "/data/csv/healthcare_dataset.csv"
     
     try:
         migrer_complet(csv_path)
