@@ -44,3 +44,4 @@
    }
 4. **Insertion** `insert_many()` envoie tous les documents d'un coup (batch)
 5. **Stats** agrégation MongoDB sur conditions médicales 
+

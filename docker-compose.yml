@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0  
+    container_name: mongodb_healthcare
+    restart: unless-stopped
+    ports:
+      - "27017:27017"  
+    environment:
+      MONGO_INITDB_DATABASE: healthcare_db
+    volumes:
+      - mongodb_data:/data/db  
+      - ./data:/data/csv:ro  
+    networks:
+      - healthcare_net
+
+  migration:
+    build:
+      context: .
+      dockerfile: Dockerfile.migration
+    container_name: migration_healthcare
+    depends_on:
+      - mongodb
+    volumes:
+      - ./data:/data/csv:ro
+    networks:
+      - healthcare_net
+
+  mongo-express:  
+    image: mongo-express:latest
+    container_name: mongo_express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017/healthcare_db
+    depends_on:
+      - mongodb
+    networks:
+      - healthcare_net
+
+volumes:
+  mongodb_data:  
+
+networks:
+  healthcare_net:
+    driver: bridge

@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copier requirements et installer
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copier le script
+COPY scripts/ ./scripts/
+
+# Lancement
+CMD ["python", "scripts/migration.py"]

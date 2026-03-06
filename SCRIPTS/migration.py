@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 Migration complète : healthcare_dataset.csv → MongoDB
 """
@@ -14,7 +14,6 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 def nettoyer_patient(ligne):
-    """Nettoie et type les données d'un patient"""
     return {
         "patient_info": {
             "name": ligne["Name"].title(),  # Bobby JacksOn → Bobby Jackson
@@ -44,7 +43,7 @@ def nettoyer_patient(ligne):
 def migrer_complet(csv_path):
     """Migre TOUS les patients"""
     
-    logger.info(f"🚀 Début migration : {csv_path}")
+    logger.info(f" Début migration : {csv_path}")
     
     # Connexion MongoDB
     client = MongoClient("mongodb://localhost:27017/")
@@ -54,7 +53,7 @@ def migrer_complet(csv_path):
     collection = db["patients"]
     
     # Lire TOUT le CSV
-    logger.info("📖 Lecture complète du CSV...")
+    logger.info(" Lecture complète du CSV...")
     df = pd.read_csv(csv_path)
     logger.info(f"   → {len(df)} patients à migrer")
     
@@ -65,10 +64,10 @@ def migrer_complet(csv_path):
     # Transformer et insérer
     documents = [nettoyer_patient(ligne) for _, ligne in df_clean.iterrows()]
     
-    logger.info("💾 Insertion en batch...")
+    logger.info("Insertion en batch...")
     result = collection.insert_many(documents)
     
-    logger.info(f"✅ {len(result.inserted_ids)} documents insérés")
+    logger.info(f" {len(result.inserted_ids)} documents insérés")
     logger.info(f"   → Base : healthcare_db")
     logger.info(f"   → Collection : patients")
     
@@ -82,19 +81,19 @@ def migrer_complet(csv_path):
         {"$limit": 5}
     ])
     
-    logger.info("\n📊 Top 5 conditions médicales :")
+    logger.info("\n Top 5 conditions médicales :")
     for stat in stats:
         logger.info(f"   - {stat['_id']}: {stat['count']}")
     
     client.close()
-    logger.info("🎉 Migration TERMINÉE !")
+    logger.info(" Migration TERMINÉE !")
 
 if __name__ == "__main__":
-    csv_path = "data/healthcare_dataset.csv"
+    csv_path = csv_path = "/data/csv/healthcare_dataset.csv"  # Chemin DANS Docker
     
     try:
         migrer_complet(csv_path)
     except FileNotFoundError:
-        print("❌ Fichier CSV non trouvé dans data/")
+        print("Fichier CSV non trouvé dans data/")
     except Exception as e:
-        logger.error(f"❌ Erreur : {e}")
+        logger.error(f" Erreur : {e}")

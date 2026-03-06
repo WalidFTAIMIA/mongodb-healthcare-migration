@@ -1,0 +1,12 @@
+# Environnements virtuels
+venv/
+.env
+
+# Fichiers Python
+__pycache__/
+*.pyc
+
+# Fichiers temporaires
+*.log
+.DS_Store
+
