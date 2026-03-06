@@ -6,7 +6,7 @@ services:
     container_name: mongodb_healthcare
     restart: unless-stopped
     ports:
-      - "27017:27017"  
+      - "27018:27017" 
     environment:
       MONGO_INITDB_DATABASE: healthcare_db
     volumes:

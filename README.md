@@ -22,10 +22,15 @@
  ### Installation librairies 
         - pip install pymongo pandas
  ### Fichier requirements.txt 
-        - pymongo
-        - pandas
+        - dnspython==2.8.0
+        - numpy==2.4.2
+        - pandas==3.0.1
+        - pymongo==4.16.0
+        - python-dateutil==2.9.0.post0
+        - six==1.17.0
+        - tzdata==2025.3
 
-## Logique de la migration
+## Logique de la migration sans docker
 
 ### Étapes du script
 1. **Lecture** : `pandas.read_csv()` charge tout le CSV en DataFrame.  
@@ -45,3 +50,9 @@
 4. **Insertion** `insert_many()` envoie tous les documents d'un coup (batch)
 5. **Stats** agrégation MongoDB sur conditions médicales 
 
+## Logique de la migration avec docker
+
+### Lancement docker
+ `docker-compose up --build -d`
+ `docker logs migration_healthcare` 
+### Interface web : http://localhost:8081 (admin / pass)
