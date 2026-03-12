@@ -21,7 +21,7 @@
 
 **Sécurité** : MFA + IAM users.
 
-## 3. Tarifs AWS 2026 (votre DB ~1Go)
+## 3. Tarifs AWS 2026 ( DB ~1Go)
 
 - **S3 stockage** : 0.10€/Go/mois → 0.10€
 - **DocumentDB** : 0.082€/DCU-heure → 15-20€/mois
@@ -51,14 +51,4 @@
 - CloudWatch : CPU, connexions, alertes SMS
 - Logs temps réel
 
-## Pitch client
-
-"Passez à AWS DocumentDB : 
-- Même code migration Python
-- DB accessible partout 
-- Backups auto + alertes
-- Scale auto (x10 patients OK)
-- **20€/mois**"
-
----
 
