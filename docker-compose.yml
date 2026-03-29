@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   mongodb:
-    image: mongo:7.0  
+    image: mongo:7.0
     container_name: mongodb_healthcare
     restart: unless-stopped
     ports:
@@ -10,10 +10,16 @@ services:
     environment:
       MONGO_INITDB_DATABASE: healthcare_db
     volumes:
-      - mongodb_data:/data/db  
-      - ./data:/data/csv:ro  
+      - mongodb_data:/data/db
+      - ./data:/data/csv:ro
     networks:
       - healthcare_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   migration:
     build:
@@ -21,13 +27,16 @@ services:
       dockerfile: Dockerfile.migration
     container_name: migration_healthcare
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy   # ✅ attend que MongoDB soit vraiment prêt
+    environment:
+      MONGO_URI: "mongodb://mongodb:27017/"   # ✅ transmis au script
     volumes:
       - ./data:/data/csv:ro
     networks:
       - healthcare_net
 
-  mongo-express:  
+  mongo-express:
     image: mongo-express:latest
     container_name: mongo_express
     restart: unless-stopped
@@ -36,12 +45,13 @@ services:
     environment:
       ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017/healthcare_db
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     networks:
       - healthcare_net
 
 volumes:
-  mongodb_data: /data/db
+  mongodb_data:    # ✅ null implicite, syntaxe correcte
 
 networks:
   healthcare_net:
